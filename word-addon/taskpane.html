@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WordGPT</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <header id="topbar" class="topbar">
+      <div class="topbar-main">
+        <button id="newConversationBtn" class="icon-btn" type="button" title="新建会话" aria-label="新建会话">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+
+        <div class="title-anchor menu-anchor">
+          <div class="title-shell">
+            <div class="title-row">
+              <input id="conversationTitleInput" class="conversation-title-input" type="text" value="新会话" />
+              <button id="historyToggleBtn" class="history-toggle-btn" type="button" aria-label="查看历史会话" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+            <div id="conversationMeta" class="conversation-meta">等待发送第一条消息</div>
+          </div>
+
+          <div id="historyMenu" class="menu-panel top-menu history-menu" hidden>
+            <div id="historyMenuList" class="history-menu-list"></div>
+          </div>
+        </div>
+
+        <div id="bridgeStatus" class="bridge-status-chip waiting">等待连接</div>
+
+        <div class="menu-anchor">
+          <button id="moreActionsBtn" class="icon-btn" type="button" title="更多操作" aria-label="更多操作" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5.5a1.25 1.25 0 1 0 0 .01M12 12a1.25 1.25 0 1 0 0 .01M12 18.5a1.25 1.25 0 1 0 0 .01" />
+            </svg>
+          </button>
+          <div id="moreActionsMenu" class="menu-panel top-menu more-menu" hidden>
+            <button class="menu-item" type="button" data-menu-action="editPrompts">编辑 Prompt</button>
+            <button class="menu-item" type="button" data-menu-action="saveConversation">导出当前会话</button>
+            <button class="menu-item" type="button" data-menu-action="saveAllConversations">导出全部会话</button>
+            <button class="menu-item danger" type="button" data-menu-action="clearConversation">清空当前会话</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="messageList" class="message-list" aria-live="polite"></main>
+
+    <footer id="composerPanel" class="composer-panel">
+      <div id="composerResizeHandle" class="panel-resize-handle composer-resize-handle" aria-hidden="true"></div>
+      <div id="composerShell" class="composer-shell">
+        <div class="side-stack left-stack">
+          <button
+            id="insertSelectionBtn"
+            class="composer-tool-btn side-action-btn icon-only-btn"
+            type="button"
+            title="插入选区到输入框"
+            aria-label="插入选区到输入框"
+          >
+            <img class="button-icon" src="./icons/insert-right.png" alt="" onerror="this.hidden=true" />
+          </button>
+          <button
+            id="insertLatestBtn"
+            class="composer-tool-btn side-action-btn icon-only-btn"
+            type="button"
+            title="插入最新回复到正文"
+            aria-label="插入最新回复到正文"
+          >
+            <img class="button-icon" src="./icons/reinsert-left.png" alt="" onerror="this.hidden=true" />
+          </button>
+        </div>
+
+        <div class="composer-center">
+          <textarea id="promptInput" class="composer-input" rows="1"></textarea>
+          <div id="streamHint" class="composer-inline-hint" hidden></div>
+        </div>
+
+        <div class="side-stack right-stack">
+          <div class="menu-anchor side-menu-anchor">
+            <button id="promptMenuBtn" class="composer-tool-btn side-action-btn prompt-launch-btn" type="button" aria-expanded="false" title="Prompt">
+              <span class="tool-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 6.5h14M5 12h10M5 17.5h12" />
+                </svg>
+              </span>
+              <span class="side-action-label">Prompt</span>
+            </button>
+            <div id="promptMenu" class="menu-panel composer-menu menu-right" hidden>
+              <div id="promptPresetList" class="prompt-preset-list"></div>
+            </div>
+          </div>
+
+          <div class="menu-anchor side-menu-anchor">
+            <button id="insertMenuBtn" class="composer-tool-btn side-action-btn prompt-launch-btn" type="button" aria-expanded="false" title="Insert">
+              <span class="tool-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v11" />
+                  <path d="m7.5 10.5 4.5 4.5 4.5-4.5" />
+                  <path d="M5 19.5h14" />
+                </svg>
+              </span>
+              <span class="side-action-label">Insert</span>
+            </button>
+            <div id="insertMenu" class="menu-panel composer-menu menu-right" hidden>
+              <button class="menu-item" type="button" data-insert-action="selection">选区</button>
+              <button class="menu-item" type="button" data-insert-action="paragraph">段落</button>
+              <button class="menu-item" type="button" data-insert-action="page">本页</button>
+              <button class="menu-item" type="button" data-insert-action="document">全文</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="promptManagerModal" class="modal-backdrop" hidden>
+    <div id="promptManagerCard" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="promptManagerTitle">
+      <div class="modal-header">
+        <div>
+          <div id="promptManagerTitle" class="modal-title">Prompt 管理</div>
+          <div class="modal-subtitle">支持新增、编辑、删除和拖动排序</div>
+        </div>
+        <button id="closePromptManagerBtn" class="icon-btn small-icon-btn" type="button" aria-label="关闭 Prompt 管理">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6 18 18M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="promptManagerBody" class="modal-body">
+        <div id="promptManagerList" class="prompt-manager-list"></div>
+        <div id="promptManagerResizeHandle" class="prompt-manager-resize-handle" aria-hidden="true"></div>
+
+        <div class="prompt-editor">
+          <label class="field-label" for="promptTitleField">标题</label>
+          <input id="promptTitleField" class="field-input" type="text" />
+
+          <label class="field-label" for="promptContentField">内容</label>
+          <textarea id="promptContentField" class="field-textarea"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="newPromptBtn" class="ghost-btn" type="button">新增</button>
+        <button id="deletePromptBtn" class="ghost-btn danger-btn" type="button">删除</button>
+        <button id="savePromptBtn" class="primary-btn" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./taskpane.js"></script>
+</body>
+</html>

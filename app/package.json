@@ -1,0 +1,23 @@
+{
+  "name": "wordgpt-bridge",
+  "version": "2.9.0",
+  "private": true,
+  "description": "WordGPT local bridge with a compact task pane, prompt tools, and resilient reconnect",
+  "main": "server.js",
+  "bin": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/server.test.js",
+    "build:assets": "node tools/build-runtime-assets.js",
+    "build:release": "npm run build:assets && node tools/prepare-delivery.js && pkg . --targets node18-win-x64 --output ..\\WordGPT-Release\\WordGPT-Bridge.exe"
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "^4.1.1",
+    "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "assets": [
+      "runtime/**/*"
+    ]
+  }
+}

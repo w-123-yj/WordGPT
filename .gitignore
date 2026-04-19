@@ -1,0 +1,6 @@
+dist/
+WordGPT-Release/
+private/
+app/node_modules/
+app/runtime/
+.superpowers/

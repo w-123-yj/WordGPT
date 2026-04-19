@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>2d1f0840-bf89-4a6c-a8a5-9acfe516c3ef</Id>
+  <Version>2.9.0.0</Version>
+  <ProviderName>WordGPT</ProviderName>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <DisplayName DefaultValue="WordGPT"/>
+  <Description DefaultValue="WordGPT compact assistant panel for Word."/>
+  <IconUrl DefaultValue="http://localhost:3000/word-addon/icons/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="http://localhost:3000/word-addon/icons/icon-64.png"/>
+  <SupportUrl DefaultValue="http://localhost:3000/word-addon/taskpane.html"/>
+  <AppDomains>
+    <AppDomain>http://localhost:3000</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="http://localhost:3000/word-addon/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="WordChatGPT.Group">
+                <Label resid="WordChatGPT.GroupLabel"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="WordChatGPT.ShowTaskpane">
+                  <Label resid="WordChatGPT.ButtonLabel"/>
+                  <Supertip>
+                    <Title resid="WordChatGPT.ButtonLabel"/>
+                    <Description resid="WordChatGPT.ButtonDescription"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>ButtonId1</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="http://localhost:3000/word-addon/icons/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="http://localhost:3000/word-addon/icons/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="http://localhost:3000/word-addon/icons/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="http://localhost:3000/word-addon/taskpane.html"/>
+        <bt:Url id="Commands.Url" DefaultValue="http://localhost:3000/word-addon/commands.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="http://localhost:3000/word-addon/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="WordGPT"/>
+        <bt:String id="WordChatGPT.GroupLabel" DefaultValue="WordGPT"/>
+        <bt:String id="WordChatGPT.ButtonLabel" DefaultValue="WordGPT"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="在 Word 侧栏中持续对话，并将结果插入文档。"/>
+        <bt:String id="WordChatGPT.ButtonDescription" DefaultValue="打开 WordGPT 任务窗格"/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
